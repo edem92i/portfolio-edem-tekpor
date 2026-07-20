@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TEKPOR Edem Mawulolo — Étudiant en Systèmes &amp; Réseaux Informatiques</title>
+  <meta name="description" content="Portfolio de TEKPOR Edem Mawulolo, étudiant en informatique spécialisé en Systèmes et Réseaux Informatiques à Lomé — administration système, réseaux, cybersécurité et développement web.">
+  <meta name="keywords" content="Edem Tekpor, portfolio, systèmes et réseaux, administration système, réseaux informatiques, cybersécurité, développement web, ESIG, Lomé, Togo">
+  <meta name="author" content="TEKPOR Edem Mawulolo">
+  <meta name="theme-color" content="#06070a">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="TEKPOR Edem Mawulolo — Systèmes &amp; Réseaux Informatiques">
+  <meta property="og:description" content="Étudiant en informatique spécialisé en Systèmes et Réseaux Informatiques. Administration système, réseaux, cybersécurité, développement web.">
+  <meta property="og:locale" content="fr_FR">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+
+  <!-- Google Fonts : Space Grotesk (display), Inter (texte), JetBrains Mono (technique) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===================================================================
+       ÉCRAN DE CHARGEMENT
+  ==================================================================== -->
+  <div id="loader" class="loader" aria-hidden="true">
+    <div class="loader__inner">
+      <span class="loader__logo">TE<span class="loader__cursor">_</span></span>
+      <div class="loader__bar"><span class="loader__bar-fill"></span></div>
+      <p class="loader__text">Initialisation du système<span class="loader__dots"></span></p>
+    </div>
+  </div>
+
+  <!-- Curseur personnalisé (désactivé automatiquement sur écran tactile) -->
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+  <a class="skip-link" href="#accueil">Aller au contenu principal</a>
+
+  <!-- ===================================================================
+       NAVIGATION FIXE
+  ==================================================================== -->
+  <header class="nav" id="siteNav">
+    <div class="nav__inner">
+      <a href="#accueil" class="nav__logo" aria-label="Retour à l'accueil">
+        <span class="nav__logo-prompt">~/</span>edem<span class="loader__cursor">_</span>
+      </a>
+
+      <nav class="nav__menu" id="navMenu" aria-label="Navigation principale">
+        <ul>
+          <li><a href="#accueil" class="nav__link"><span class="nav__num">00</span>Accueil</a></li>
+          <li><a href="#apropos" class="nav__link"><span class="nav__num">01</span>À propos</a></li>
+          <li><a href="#competences" class="nav__link"><span class="nav__num">02</span>Compétences</a></li>
+          <li><a href="#formations" class="nav__link"><span class="nav__num">03</span>Formations</a></li>
+          <li><a href="#projets" class="nav__link"><span class="nav__num">04</span>Projets</a></li>
+          <li><a href="#certifications" class="nav__link"><span class="nav__num">05</span>Certifications</a></li>
+          <li><a href="#experiences" class="nav__link"><span class="nav__num">06</span>Expériences</a></li>
+          <li><a href="#galerie" class="nav__link"><span class="nav__num">07</span>Galerie</a></li>
+          <li><a href="#contact" class="nav__link"><span class="nav__num">08</span>Contact</a></li>
+        </ul>
+      </nav>
+
+      <a href="assets/cv/CV_TEKPOR_Edem.pdf" download class="btn btn--ghost btn--small nav__cv">
+        <i class="fa-solid fa-download" aria-hidden="true"></i> CV
+      </a>
+
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Ouvrir le menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===================================================================
+         01. HERO
+    ==================================================================== -->
+    <section id="accueil" class="hero" aria-label="Accueil">
+      <canvas id="networkCanvas" class="hero__canvas" aria-hidden="true"></canvas>
+      <div class="hero__glow" aria-hidden="true"></div>
+
+      <div class="hero__inner">
+        <div class="hero__text" data-reveal="up">
+          <p class="eyebrow"><i class="fa-solid fa-terminal" aria-hidden="true"></i> edem@lomé:~$ whoami</p>
+
+          <h1 class="hero__name">TEKPOR Edem<br><span class="text-gradient">Mawulolo</span></h1>
+
+          <p class="hero__title">Étudiant en Informatique</p>
+          <p class="hero__specialty">Spécialité : Systèmes et Réseaux Informatiques &middot; Promotion 2025&ndash;2026</p>
+
+          <p class="hero__typewriter">
+            <span class="hero__typewriter-prefix">&gt;</span>
+            <span id="typewriter" class="hero__typewriter-text"></span><span class="hero__typewriter-caret">|</span>
+          </p>
+
+          <div class="hero__actions">
+            <a href="assets/cv/CV_TEKPOR_Edem.pdf" download="CV_TEKPOR_Edem.pdf" class="btn btn--primary">
+              <i class="fa-solid fa-download" aria-hidden="true"></i> Télécharger mon CV
+            </a>
+            <a href="#projets" class="btn btn--ghost" data-scroll>
+              <i class="fa-solid fa-arrow-down" aria-hidden="true"></i> Voir mes projets
+            </a>
+          </div>
+
+          <p class="status-badge">
+            <span class="status-dot" aria-hidden="true"></span>
+            Ouvert aux stages &amp; opportunités
+          </p>
+        </div>
+
+        <div class="hero__portrait" data-reveal="fade">
+          <div class="portrait-frame">
+            <div class="portrait-frame__ring" aria-hidden="true"></div>
+            <div class="portrait-frame__monogram" role="img" aria-label="Photo de profil de TEKPOR Edem Mawulolo">
+             <img src="assets/images/profile.png" alt="TEKPOR Edem Mawulolo" class="portrait-frame__img">
+            <span class="portrait-frame__node portrait-frame__node--1"><i class="fa-solid fa-network-wired"></i></span>
+            <span class="portrait-frame__node portrait-frame__node--2"><i class="fa-solid fa-shield-halved"></i></span>
+            <span class="portrait-frame__node portrait-frame__node--3"><i class="fa-solid fa-code"></i></span>
+          </div>
+        </div>
+      </div>
+
+      <a href="#apropos" class="hero__scroll" data-scroll aria-label="Défiler vers la section suivante">
+        <span></span>
+      </a>
+    </section>
+
+    <!-- ===================================================================
+         02. À PROPOS
+    ==================================================================== -->
+    <section id="apropos" class="section about" aria-labelledby="about-title">
+      <div class="section__inner">
+        <p class="eyebrow" data-reveal="up">edem@lomé:~$ cat about.txt</p>
+        <h2 id="about-title" class="section__title" data-reveal="up">À propos</h2>
+
+        <div class="about__grid">
+          <div class="about__portrait" data-reveal="left">
+            <div class="about__photo">
+              <div class="about__photo-monogram" role="img" aria-label="Photo de TEKPOR Edem Mawulolo"><img src="assets/images/about.png" alt="TEKPOR Edem Mawulolo" class="about__photo-img"></div>
+            </div>
+          </div>
+
+          <div class="about__content" data-reveal="right">
+            <p>Je m'appelle <strong>Edem Tekpor</strong>, étudiant en informatique spécialisé en systèmes et réseaux informatiques à Lomé (Bè-Kpota).</p>
+            <p>Passionné par les technologies numériques, je m'intéresse particulièrement à l'administration des systèmes, aux réseaux informatiques, au développement web et aux technologies modernes.</p>
+            <p>Actuellement en formation, je développe progressivement mes compétences en administration système, cybersécurité, virtualisation, développement mobile et développement web.</p>
+            <p>Curieux, autonome et motivé, j'aime apprendre continuellement et transformer mes connaissances en projets concrets.</p>
+
+            <div class="about__objective">
+              <i class="fa-solid fa-bullseye" aria-hidden="true"></i>
+              <p><strong>Objectif&nbsp;:</strong> devenir un expert en systèmes, réseaux et développement afin de concevoir des solutions fiables, sécurisées et innovantes.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Statistiques animées -->
+        <div class="stats" data-reveal="up">
+          <div class="stat">
+            <span class="stat__num" data-count="10">0</span><span class="stat__plus">+</span>
+            <p class="stat__label">Projets réalisés</p>
+          </div>
+          <div class="stat">
+            <span class="stat__num" data-count="8">0</span><span class="stat__plus">+</span>
+            <p class="stat__label">Langages maîtrisés</p>
+          </div>
+          <div class="stat">
+            <span class="stat__num" data-count="15">0</span><span class="stat__plus">+</span>
+            <p class="stat__label">Logiciels utilisés</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         03. COMPÉTENCES
+    ==================================================================== -->
+    <section id="competences" class="section skills" aria-labelledby="skills-title">
+      <div class="section__inner">
+        <p class="eyebrow" data-reveal="up">edem@lomé:~$ ls competences/</p>
+        <h2 id="skills-title" class="section__title" data-reveal="up">Compétences</h2>
+        <p class="section__lede" data-reveal="up">Niveaux indicatifs — à ajuster selon votre progression réelle.</p>
+
+        <div class="skills__grid">
+
+          <article class="skill-card" data-reveal="up">
+            <h3 class="skill-card__title"><i class="fa-solid fa-code" aria-hidden="true"></i> Développement Web</h3>
+            <ul class="skill-list">
+              <li class="skill" data-level="90"><span class="skill__icon"><i class="fa-brands fa-html5"></i></span><span class="skill__name">HTML</span><span class="skill-bar"><span class="skill-bar__fill"></span></span></li>
+              <li class="skill" data-level="85"><span class="skill__icon"><i class="fa-brands fa-css3-alt"></i></span><span class="skill__name">CSS</span><span class="skill-bar"><span class="skill-bar__fill"></span></span></li>
+              <li class="skill" data-level="75"><span class="skill__icon"><i class="fa-brands fa-js"></i></span><span class="skill__name">JavaScript</span><span class="skill-bar"><span class="skill-bar__fill"></span></span></li>
+              <li class="skill" data-level="70"><span class="skill__icon"><i class="fa-brands fa-php"></i></span><span class="skill__name">PHP</span><span class="skill-bar"><span class="skill-bar__fill"></span></span></li>
+            </ul>
+          </article>
+
+          <article class="skill-card" data-reveal="up">
+            <h3 class="skill-card__title"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i> Développement Mobile</h3>
+            <ul class="skill-list">
+              <li class="skill" data-level="65"><span class="skill__icon"><i class="fa-solid fa-layer-group"></i></span><span class="skill__name">Flutter</span><span class="skill-bar"><span class="skill-bar__fill"></span></span></li>
+              <li class="skill" data-level="65"><span class="skill__icon"><i class="fa-solid fa-diamond"></i></span><span class="skill__name">Dart</span><span class="skill-bar"><span class="skill-bar__fill"></span></span></li>
+            </ul>
+          </article>
+
+          <article class="skill-card" data-reveal="up">
+            <h3 class="skill-card__title"><i class="fa-solid fa-terminal" aria-hidden="true"></i> Programmation</h3>
+            <ul class="skill-list">
+              <li class="skill" data-level="70"><span class="skill__icon"><i class="fa-brands fa-python"></i></span><span class="skill__name">Python</span><span class="skill-bar"><span class="skill-bar__fill"></span></span></li>
+              <li class="skill" data-level="65"><span class="skill__icon"><i class="fa-solid fa-microchip"></i></span><span class="skill__name">Langage C</span><span class="skill-bar"><span class="skill-bar__fill"></span></span></li>
+            </ul>
+          </article>
+
+          <article class="skill-card" data-reveal="up">
+            <h3 class="skill-card__title"><i class="fa-solid fa-gears" aria-hidden="true"></i> Automatisation &amp; Données</h3>
+            <ul class="skill-list">
+              <li class="skill" data-level="60"><span class="skill__icon"><i class="fa-solid fa-file-excel"></i></span><span class="skill__name">Excel VBA</span><span class="skill-bar"><span class="skill-bar__fill"></span></span></li>
+              <li class="skill" data-level="75"><span class="skill__icon"><i class="fa-solid fa-database"></i></span><span class="skill__name">SQL</span><span class="skill-bar"><span class="skill-bar__fill"></span></span></li>
+            </ul>
+          </article>
+
+          <article class="skill-card" data-reveal="up">
+            <h3 class="skill-card__title"><i class="fa-solid fa-server" aria-hidden="true"></i> Administration Système</h3>
+            <ul class="skill-list">
+              <li class="skill" data-level="85"><span class="skill__icon"><i class="fa-brands fa-windows"></i></span><span class="skill__name">Windows</span><span class="skill-bar"><span class="skill-bar__fill"></span></span></li>
+              <li class="skill" data-level="80"><span class="skill__icon"><i class="fa-brands fa-linux"></i></span><span class="skill__name">Ubuntu Linux</span><span class="skill-bar"><span class="skill-bar__fill"></span></span></li>
+              <li class="skill" data-level="75"><span class="skill__icon"><i class="fa-solid fa-cubes"></i></span><span class="skill__name">VirtualBox</span><span class="skill-bar"><span class="skill-bar__fill"></span></span></li>
+              <li class="skill" data-level="70"><span class="skill__icon"><i class="fa-solid fa-server"></i></span><span class="skill__name">Apache</span><span class="skill-bar"><span class="skill-bar__fill"></span></span></li>
+              <li class="skill" data-level="70"><span class="skill__icon"><i class="fa-solid fa-network-wired"></i></span><span class="skill__name">DNS</span><span class="skill-bar"><span class="skill-bar__fill"></span></span></li>
+            </ul>
+          </article>
+
+          <article class="skill-card" data-reveal="up">
+            <h3 class="skill-card__title"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> Réseaux</h3>
+            <ul class="skill-list">
+              <li class="skill" data-level="65"><span class="skill__icon"><i class="fa-solid fa-sitemap"></i></span><span class="skill__name">Cisco</span><span class="skill-bar"><span class="skill-bar__fill"></span></span></li>
+              <li class="skill" data-level="75"><span class="skill__icon"><i class="fa-solid fa-share-nodes"></i></span><span class="skill__name">TCP/IP</span><span class="skill-bar"><span class="skill-bar__fill"></span></span></li>
+              <li class="skill" data-level="70"><span class="skill__icon"><i class="fa-solid fa-server"></i></span><span class="skill__name">DHCP</span><span class="skill-bar"><span class="skill-bar__fill"></span></span></li>
+              <li class="skill" data-level="70"><span class="skill__icon"><i class="fa-solid fa-network-wired"></i></span><span class="skill__name">DNS</span><span class="skill-bar"><span class="skill-bar__fill"></span></span></li>
+              <li class="skill" data-level="75"><span class="skill__icon"><i class="fa-solid fa-hashtag"></i></span><span class="skill__name">Adressage IP</span><span class="skill-bar"><span class="skill-bar__fill"></span></span></li>
+              <li class="skill" data-level="65"><span class="skill__icon"><i class="fa-solid fa-code-branch"></i></span><span class="skill__name">Switch</span><span class="skill-bar"><span class="skill-bar__fill"></span></span></li>
+              <li class="skill" data-level="65"><span class="skill__icon"><i class="fa-solid fa-wifi"></i></span><span class="skill__name">Routeur</span><span class="skill-bar"><span class="skill-bar__fill"></span></span></li>
+            </ul>
+          </article>
+
+          <article class="skill-card" data-reveal="up">
+            <h3 class="skill-card__title"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Cybersécurité</h3>
+            <ul class="skill-list">
+              <li class="skill" data-level="60"><span class="skill__icon"><i class="fa-solid fa-user-shield"></i></span><span class="skill__name">Notions de sécurité</span><span class="skill-bar"><span class="skill-bar__fill"></span></span></li>
+              <li class="skill" data-level="60"><span class="skill__icon"><i class="fa-solid fa-lock"></i></span><span class="skill__name">Sécurité réseau</span><span class="skill-bar"><span class="skill-bar__fill"></span></span></li>
+            </ul>
+          </article>
+
+          <article class="skill-card" data-reveal="up">
+            <h3 class="skill-card__title"><i class="fa-solid fa-toolbox" aria-hidden="true"></i> Outils</h3>
+            <ul class="skill-list">
+              <li class="skill" data-level="90"><span class="skill__icon"><i class="fa-solid fa-laptop-code"></i></span><span class="skill__name">VS Code</span><span class="skill-bar"><span class="skill-bar__fill"></span></span></li>
+              <li class="skill" data-level="80"><span class="skill__icon"><i class="fa-brands fa-git-alt"></i></span><span class="skill__name">Git</span><span class="skill-bar"><span class="skill-bar__fill"></span></span></li>
+              <li class="skill" data-level="80"><span class="skill__icon"><i class="fa-brands fa-github"></i></span><span class="skill__name">GitHub</span><span class="skill-bar"><span class="skill-bar__fill"></span></span></li>
+              <li class="skill" data-level="90"><span class="skill__icon"><i class="fa-solid fa-file-word"></i></span><span class="skill__name">Word</span><span class="skill-bar"><span class="skill-bar__fill"></span></span></li>
+              <li class="skill" data-level="85"><span class="skill__icon"><i class="fa-solid fa-file-excel"></i></span><span class="skill__name">Excel</span><span class="skill-bar"><span class="skill-bar__fill"></span></span></li>
+              <li class="skill" data-level="85"><span class="skill__icon"><i class="fa-solid fa-file-powerpoint"></i></span><span class="skill__name">PowerPoint</span><span class="skill-bar"><span class="skill-bar__fill"></span></span></li>
+              <li class="skill" data-level="75"><span class="skill__icon"><i class="fa-solid fa-palette"></i></span><span class="skill__name">Canva</span><span class="skill-bar"><span class="skill-bar__fill"></span></span></li>
+              <li class="skill" data-level="60"><span class="skill__icon"><i class="fa-brands fa-figma"></i></span><span class="skill__name">Figma</span><span class="skill-bar"><span class="skill-bar__fill"></span></span></li>
+            </ul>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         04. FORMATIONS (Timeline)
+    ==================================================================== -->
+    <section id="formations" class="section education" aria-labelledby="education-title">
+      <div class="section__inner">
+        <p class="eyebrow" data-reveal="up">edem@lomé:~$ history --formations</p>
+        <h2 id="education-title" class="section__title" data-reveal="up">Formations</h2>
+
+        <!-- Dates données à titre indicatif : à ajuster précisément -->
+        <ol class="timeline">
+          <li class="timeline__item" data-reveal="up">
+            <span class="timeline__node"><i class="fa-solid fa-graduation-cap"></i></span>
+            <div class="timeline__content">
+              <span class="timeline__date">2025 — 2026 en cours</span>
+              <h3>Licence Informatique</h3>
+              <p class="timeline__org">ESIG — École Supérieure d'Informatique et de Gestion</p>
+              <p>Spécialité <strong>Systèmes et Réseaux Informatiques</strong> : administration système, réseaux, virtualisation et développement.</p>
+            </div>
+          </li>
+          <li class="timeline__item" data-reveal="up">
+            <span class="timeline__node"><i class="fa-solid fa-mobile-screen-button"></i></span>
+            <div class="timeline__content">
+              <span class="timeline__date">2026</span>
+              <h3>Formation Flutter</h3>
+              <p class="timeline__org">TTC Club — ESIG</p>
+              <p>Introduction au développement mobile multiplateforme avec Flutter &amp; Dart.</p>
+            </div>
+          </li>
+          <li class="timeline__item" data-reveal="up">
+            <span class="timeline__node"><i class="fa-solid fa-network-wired"></i></span>
+            <div class="timeline__content">
+              <span class="timeline__date">2026</span>
+              <h3>Formation Cisco</h3>
+              <p class="timeline__org">Formation en support informatique (IT Support)</p>
+              <p>Formation de Technicien Support (ESGIS) spécialisée en maintenance, réseaux et cybersécurité. Expertise pratique validée par la certification internationale Cisco IT Essentials 7.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         05. PROJETS
+    ==================================================================== -->
+    <section id="projets" class="section projects" aria-labelledby="projects-title">
+      <div class="section__inner">
+        <p class="eyebrow" data-reveal="up">edem@lomé:~$ ls projets/</p>
+        <h2 id="projects-title" class="section__title" data-reveal="up">Projets</h2>
+        <p class="section__lede" data-reveal="up">Liens GitHub / démo / rapport à connecter vers vos propres URLs et fichiers PDF.</p>
+
+        <div class="projects__grid">
+
+          <article class="project-card" data-reveal="up">
+            <div class="project-card__thumb" style="--thumb-a:var(--accent); --thumb-b:var(--accent-2);">
+              <img src="assets/images/projects/portfolio-personnel.png" alt="Portfolio Personnel"/>
+            </div>
+            <div class="project-card__body">
+              <h3>Portfolio Personnel</h3>
+              <p>Site portfolio personnel conçu de A à Z en HTML, CSS et JavaScript pur : animations fluides, glassmorphism, mode sombre et responsive design complet.</p>
+              <ul class="tag-list">
+                <li>HTML</li><li>CSS</li><li>JavaScript</li>
+              </ul>
+              <div class="project-card__actions">
+                <a href="#" class="icon-link" aria-label="Voir le code source sur GitHub"><i class="fa-brands fa-github"></i> GitHub</a>
+                <a href="#" class="icon-link" aria-label="Voir la démonstration"><i class="fa-solid fa-arrow-up-right-from-square"></i> Démo</a>
+                <a href="assets/pdf/portfolio-personnel.pdf" class="icon-link" download aria-label="Télécharger le rapport PDF"><i class="fa-solid fa-file-pdf"></i> Rapport</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-reveal="up">
+            <div class="project-card__thumb" style="--thumb-a:#34D399; --thumb-b:var(--accent);">
+               <img src="assets/images/projects/Diagramme_MEA.png" alt="Gestion Cabinet Médical"/>
+            </div>
+            <div class="project-card__body">
+              <h3>Gestion Cabinet Médical</h3>
+              <p>Application de gestion pour cabinet médical : suivi des patients, prise de rendez-vous et gestion des dossiers médicaux.</p>
+              <ul class="tag-list">
+                <li>PHP</li><li>SQL</li><li>HTML</li><li>CSS</li>
+              </ul>
+              <div class="project-card__actions">
+                <a href="https://github.com/edem92i/SAE-Cabinet-Medical-Database" class="icon-link" aria-label="Voir le code source sur GitHub"><i class="fa-brands fa-github"></i> GitHub</a>
+                <a href="https://github.com/edem92i/SAE-Cabinet-Medical-Database" class="icon-link" aria-label="Voir la démonstration"><i class="fa-solid fa-arrow-up-right-from-square"></i> Démo</a>
+                <a href="assets/pdf/gestion-cabinet-medical.pdf" class="icon-link" download aria-label="Télécharger le rapport PDF"><i class="fa-solid fa-file-pdf"></i> Rapport</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-reveal="up">
+            <div class="project-card__thumb" style="--thumb-a:var(--accent-2); --thumb-b:var(--accent-warm);">
+             <img src="assets/images/projects/logiloc-immo.png" alt="Logiloc Immo — Gestion Immobilière"/>
+            </div>
+            <div class="project-card__body">
+              <h3>Logiloc Immo — Gestion Immobilière</h3>
+              <p>Projet réalisé dans le cadre de la semaine professionnelle organisée par l'ESIG. Participation au développement d'une application de gestion immobilière.</p>
+              <ul class="tag-list">
+                <li>Flutter</li><li>Dart</li><li>PHP</li><li>SQL</li>
+              </ul>
+              <div class="project-card__actions">
+                <a href="#" class="icon-link" aria-label="Voir le code source sur GitHub"><i class="fa-brands fa-github"></i> GitHub</a>
+                <a href="https://firebrick-antelope-946534.hostingersite.com/" class="icon-link" aria-label="Voir la démonstration"><i class="fa-solid fa-arrow-up-right-from-square"></i> Démo</a>
+                <a href="#" class="icon-link" download aria-label="Télécharger le rapport PDF"><i class="fa-solid fa-file-pdf"></i> Rapport</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-reveal="up">
+            <div class="project-card__thumb" style="--thumb-a:var(--accent); --thumb-b:#34D399;">
+               <img src="assets/images/projects/apache-dns.png" alt="Projet Apache &amp; DNS"/>
+            </div>
+            <div class="project-card__body">
+              <h3>Projet Apache &amp; DNS</h3>
+              <p>Installation et configuration d'un serveur Apache et d'un serveur DNS (Bind9) sous Ubuntu, avec nom de domaine personnalisé et rapport technique complet.</p>
+              <ul class="tag-list">
+                <li>Ubuntu</li><li>Apache</li><li>DNS / Bind9</li><li>VirtualBox</li>
+              </ul>
+              <div class="project-card__actions">
+                <a href="#" class="icon-link" aria-label="Voir le code source sur GitHub"><i class="fa-brands fa-github"></i> GitHub</a>
+                <a href="#" class="icon-link" aria-label="Voir la démonstration"><i class="fa-solid fa-arrow-up-right-from-square"></i> Démo</a>
+                <a href="assets/pdf/apache-dns.pdf" class="icon-link" download aria-label="Télécharger le rapport PDF"><i class="fa-solid fa-file-pdf"></i> Rapport</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-reveal="up">
+            <div class="project-card__thumb" style="--thumb-a:var(--accent-warm); --thumb-b:var(--accent-2);">
+              <i class="fa-solid fa-database" aria-hidden="true"></i>
+            </div>
+            <div class="project-card__body">
+              <h3>Projet SQL</h3>
+              <p>Conception et modélisation d'une base de données relationnelle : schéma, requêtes SQL et gestion des données.</p>
+              <ul class="tag-list">
+                <li>SQL</li><li>MySQL</li>
+              </ul>
+              <div class="project-card__actions">
+                <a href="https://github.com/edem92i/SAE-Cabinet-Medical-Database" class="icon-link" aria-label="Voir le code source sur GitHub"><i class="fa-brands fa-github"></i> GitHub</a>
+                <a href="https://github.com/edem92i/SAE-Cabinet-Medical-Database" class="icon-link" aria-label="Voir la démonstration"><i class="fa-solid fa-arrow-up-right-from-square"></i> Démo</a>
+                <a href="assets/pdf/projet-sql.pdf" class="icon-link" download aria-label="Télécharger le rapport PDF"><i class="fa-solid fa-file-pdf"></i> Rapport</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" data-reveal="up">
+            <div class="project-card__thumb" style="--thumb-a:var(--accent); --thumb-b:var(--accent-2);">
+              <img src="assets/images/projects/html-css.png" alt="Projet HTML / CSS"/>
+            </div>
+            <div class="project-card__body">
+              <h3>Projet HTML / CSS</h3>
+              <p>Intégration web statique : mise en page responsive, structuration sémantique et habillage graphique soigné.</p>
+              <ul class="tag-list">
+                <li>HTML</li><li>CSS</li>
+              </ul>
+              <div class="project-card__actions">
+                <a href="#" class="icon-link" aria-label="Voir le code source sur GitHub"><i class="fa-brands fa-github"></i> GitHub</a>
+                <a href="#" class="icon-link" aria-label="Voir la démonstration"><i class="fa-solid fa-arrow-up-right-from-square"></i> Démo</a>
+                <a href="assets/pdf/projet-html-css.pdf" class="icon-link" download aria-label="Télécharger le rapport PDF"><i class="fa-solid fa-file-pdf"></i> Rapport</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         06. CERTIFICATIONS
+    ==================================================================== -->
+    <section id="certifications" class="section certifications" aria-labelledby="certifications-title">
+      <div class="section__inner">
+        <p class="eyebrow" data-reveal="up">edem@lomé:~$ ls certifications/</p>
+        <h2 id="certifications-title" class="section__title" data-reveal="up">Certifications</h2>
+
+        <div class="cert__grid">
+          <article class="cert-card" data-reveal="up">
+            <i class="fa-solid fa-award cert-card__icon" aria-hidden="true"></i>
+            <h3> IT Support</h3>
+            <p>Support informatique</p>
+          </article>
+          <article class="cert-card" data-reveal="up">
+            <i class="fa-solid fa-award cert-card__icon" aria-hidden="true"></i>
+            <h3>Formation Flutter</h3>
+            <p>TTC Club — ESIG</p>
+          </article>
+          <article class="cert-card cert-card--pending" data-reveal="up">
+            <i class="fa-regular fa-clock cert-card__icon" aria-hidden="true"></i>
+            <h3>Certificat à venir</h3>
+            <p>Emplacement réservé</p>
+          </article>
+          <article class="cert-card cert-card--pending" data-reveal="up">
+            <i class="fa-regular fa-clock cert-card__icon" aria-hidden="true"></i>
+            <h3>Certificat à venir</h3>
+            <p>Emplacement réservé</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         07. EXPÉRIENCES (Timeline)
+    ==================================================================== -->
+    <section id="experiences" class="section experience" aria-labelledby="experience-title">
+      <div class="section__inner">
+        <p class="eyebrow" data-reveal="up">edem@lomé:~$ history --experiences</p>
+        <h2 id="experience-title" class="section__title" data-reveal="up">Expériences</h2>
+
+        <ol class="timeline">
+          <li class="timeline__item" data-reveal="up">
+            <span class="timeline__node"><i class="fa-solid fa-briefcase"></i></span>
+            <div class="timeline__content">
+              <span class="timeline__date">2025</span>
+              <h3>Semaine professionnelle ESIG</h3>
+              <p>Participation active à la semaine professionnelle organisée par l'ESIG, dédiée à la mise en pratique des compétences sur des projets réels.</p>
+            </div>
+          </li>
+          <li class="timeline__item" data-reveal="up">
+            <span class="timeline__node"><i class="fa-solid fa-building"></i></span>
+            <div class="timeline__content">
+              <span class="timeline__date">2025</span>
+              <h3>Contribution au projet Logiloc Immo</h3>
+              <p>Développement collaboratif d'une application de gestion immobilière avec Flutter, PHP et SQL.</p>
+            </div>
+          </li>
+          <li class="timeline__item" data-reveal="up">
+            <span class="timeline__node"><i class="fa-solid fa-network-wired"></i></span>
+            <div class="timeline__content">
+              <span class="timeline__date">2025</span>
+              <h3>Travaux pratiques réseaux</h3>
+              <p>Mise en place de configurations réseau : adressage IP, VLAN, routage et commutation sur équipements Cisco.</p>
+            </div>
+          </li>
+          <li class="timeline__item" data-reveal="up">
+            <span class="timeline__node"><i class="fa-brands fa-linux"></i></span>
+            <div class="timeline__content">
+              <span class="timeline__date">2025</span>
+              <h3>Travaux pratiques Linux</h3>
+              <p>Administration de serveurs Ubuntu : installation, configuration Apache et DNS, gestion des services.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         08. GALERIE (Lightbox)
+    ==================================================================== -->
+    <section id="galerie" class="section gallery" aria-labelledby="gallery-title">
+      <div class="section__inner">
+        <p class="eyebrow" data-reveal="up">edem@lomé:~$ ls galerie/</p>
+        <h2 id="gallery-title" class="section__title" data-reveal="up">Galerie</h2>
+  
+        <div class="gallery__grid">
+          <a
+          href="assets/images/gallery/gallery-1.png"
+          class="gallery__item"
+          data-reveal="up"
+          data-caption="Portfolio Personnel — page d'accueil"
+          aria-label="Agrandir : Portfolio Personnel — page d'accueil"
+        >
+          <img
+            src="assets/images/gallery/gallery-1.png"
+            alt="Portfolio Personnel — page d'accueil"
+          />
+        </a>
+             <a
+            href="assets/images/gallery/gallery-2.png"
+            class="gallery__item"
+            data-reveal="up"
+            data-caption="Portfolio Personnel — page d'accueil"
+            aria-label="Agrandir : Portfolio Personnel — page d'accueil"
+          >
+            <img
+              src="assets/images/gallery/gallery-2.png"
+              alt="Portfolio Personnel — page d'accueil"
+            />
+          </a>
+                  <a
+          href="assets/images/gallery/gallery-3.png"
+          class="gallery__item"
+          data-reveal="up"
+          data-caption="Portfolio Personnel — page d'accueil"
+          aria-label="Agrandir : Portfolio Personnel — page d'accueil"
+        >
+          <img
+            src="assets/images/gallery/gallery-3.png"
+            alt="Portfolio Personnel — page d'accueil"
+          />
+        </a>
+          <button class="gallery__item" data-reveal="up" data-caption="Serveur Apache &amp; DNS — terminal" style="--thumb-a:var(--accent); --thumb-b:#34D399;" aria-label="Agrandir : Serveur Apache &amp; DNS — terminal">
+            <i class="fa-solid fa-server"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         09. CONTACT
+    ==================================================================== -->
+    <section id="contact" class="section contact" aria-labelledby="contact-title">
+      <div class="section__inner">
+        <p class="eyebrow" data-reveal="up">edem@lomé:~$ ./contact.sh</p>
+        <h2 id="contact-title" class="section__title" data-reveal="up">Contact</h2>
+        <p class="section__lede" data-reveal="up">Une question, un stage à proposer ou un projet à discuter&nbsp;? Écrivez-moi.</p>
+
+        <div class="contact__grid">
+
+          <form class="contact-form" id="contactForm" data-reveal="left" novalidate>
+            <div class="form-row">
+              <label for="name">Nom</label>
+              <input type="text" id="name" name="name" autocomplete="name" required>
+            </div>
+            <div class="form-row">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" autocomplete="email" required>
+            </div>
+            <div class="form-row">
+              <label for="subject">Sujet</label>
+              <input type="text" id="subject" name="subject" required>
+            </div>
+            <div class="form-row">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="5" required></textarea>
+            </div>
+            <button type="submit" class="btn btn--primary">
+              <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Envoyer le message
+            </button>
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+
+            <div class="contact-downloads">
+              <a href="assets/cv/CV_TEKPOR_Edem.pdf" download class="icon-link"><i class="fa-solid fa-file-arrow-down"></i> Télécharger CV</a>
+              <a href="assets/pdf/portfolio.pdf" download class="icon-link"><i class="fa-solid fa-file-arrow-down"></i> Télécharger Portfolio PDF</a>
+              <a href="assets/pdf/rapport-projet.pdf" download class="icon-link"><i class="fa-solid fa-file-arrow-down"></i> Télécharger Rapport Projet</a>
+            </div>
+          </form>
+
+          <div class="contact__side" data-reveal="right">
+            <!-- Élément signature : carte "système" façon neofetch -->
+            <div class="sysinfo">
+              <div class="sysinfo__bar">
+                <span class="sysinfo__dot sysinfo__dot--r"></span>
+                <span class="sysinfo__dot sysinfo__dot--y"></span>
+                <span class="sysinfo__dot sysinfo__dot--g"></span>
+                <span class="sysinfo__bar-title">edem@lomé — zsh</span>
+              </div>
+              <div class="sysinfo__body">
+                <div class="sysinfo__avatar">TE</div>
+                <dl class="sysinfo__rows">
+                  <div><dt>nom</dt><dd>TEKPOR Edem Mawulolo</dd></div>
+                  <div><dt>rôle</dt><dd>Étudiant en Informatique</dd></div>
+                  <div><dt>spécialité</dt><dd>Systèmes &amp; Réseaux</dd></div>
+                  <div><dt>promotion</dt><dd>2025 — 2026</dd></div>
+                  <div><dt>localisation</dt><dd>Lomé, Togo</dd></div>
+                  <div><dt>statut</dt><dd><span class="status-dot" aria-hidden="true"></span> disponible</dd></div>
+                </dl>
+              </div>
+            </div>
+
+            <ul class="contact-info">
+              <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Lomé (Tokoin Tamé), Togo</li>
+              <li><a href="mailto:tekpormawulolo@gmail.com"><i class="fa-solid fa-envelope" aria-hidden="true"></i> tekpormawulolo@gmail.com</a></li>
+              <li><a href="tel:+22892145759"><i class="fa-solid fa-phone" aria-hidden="true"></i> +228 92 14 57 59</a></li>
+            </ul>
+
+            <div class="social-links">
+              <a href="https://github.com/edem92i" aria-label="Profil GitHub"><i class="fa-brands fa-github"></i></a>
+              <a href="https://www.linkedin.com/in/edem-mawulolo-tekpor-05947839b/" aria-label="Profil LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================
+       FOOTER
+  ==================================================================== -->
+  <footer class="footer">
+    <div class="footer__inner">
+      <p>&copy; <span id="year">2026</span> TEKPOR Edem Mawulolo</p>
+      <p class="footer__made">Conçu avec HTML, CSS &amp; JavaScript</p>
+      <div class="social-links social-links--footer">
+        <a href="https://github.com/edem92i" aria-label="Profil GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="https://www.linkedin.com/in/edem-mawulolo-tekpor-05947839b/" aria-label="Profil LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bouton retour en haut -->
+  <button id="backToTop" class="back-to-top" aria-label="Retour en haut de la page">
+    <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+  </button>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Aperçu de l'image">
+    <button class="lightbox__close" id="lightboxClose" aria-label="Fermer l'aperçu"><i class="fa-solid fa-xmark"></i></button>
+    <button class="lightbox__prev" id="lightboxPrev" aria-label="Image précédente"><i class="fa-solid fa-chevron-left"></i></button>
+    <div class="lightbox__frame" style="--thumb-a:var(--accent); --thumb-b:var(--accent-2);" id="lightboxFrame">
+      <i class="fa-solid fa-image" id="lightboxIcon"></i>
+    </div>
+    <button class="lightbox__next" id="lightboxNext" aria-label="Image suivante"><i class="fa-solid fa-chevron-right"></i></button>
+    <p class="lightbox__caption" id="lightboxCaption"></p>
+  </div>
+
+  <script src="js/script.js" defer></script>
+</body>
+</html>
